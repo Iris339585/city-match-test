@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>如果城市会挑人，它会在哪一座留下你？</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@300;400;500;600;700&display=swap">
+<style>
+  :root{
+    --paper:#f3ede1;
+    --card:#fbf7ee;
+    --ink:#3b342b;
+    --ink-2:#6d6357;
+    --ink-3:#a2988a;
+    --line:#e4dac7;
+    --gold:#a3855e;
+    --accent:#8a6b4f;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    min-height:100vh;
+    background:radial-gradient(120% 80% at 50% -10%, #faf6ec 0%, #f3ede1 45%, #ece4d6 100%);
+    font-family:"Noto Serif SC","Songti SC","STSong",Georgia,serif;
+    color:var(--ink);
+    display:flex;justify-content:center;align-items:flex-start;
+    padding:22px 16px calc(34px + env(safe-area-inset-bottom));
+    -webkit-font-smoothing:antialiased;
+  }
+  .app{width:100%;max-width:432px;}
+  .view{display:none;}
+  .view.active{display:block;}
+
+  .paper{
+    position:relative;background:var(--card);
+    border:1px solid var(--line);border-radius:3px;
+    padding:34px 26px 26px;
+    box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 18px 38px -26px rgba(80,64,44,.55),0 2px 6px rgba(80,64,44,.05);
+    overflow:hidden;
+  }
+  .paper::before{content:"";position:absolute;inset:7px;border:1px solid rgba(163,133,94,.18);border-radius:2px;pointer-events:none;}
+  .paper::after{content:"";position:absolute;right:-40px;top:-40px;width:120px;height:120px;border-radius:50%;
+    background:radial-gradient(circle,rgba(163,133,94,.10),rgba(163,133,94,0) 70%);pointer-events:none;}
+
+  .kicker{font-size:10px;letter-spacing:.28em;color:var(--ink-3);text-transform:uppercase;margin:0 0 20px;}
+  .hairline{height:1px;background:linear-gradient(90deg,rgba(163,133,94,.55),rgba(163,133,94,0));margin:0 0 22px;}
+  h1{font-size:25px;line-height:1.55;font-weight:500;letter-spacing:.03em;margin:0 0 14px;}
+  h1 em{font-style:normal;color:var(--gold);}
+  .sub{font-size:13px;line-height:1.9;color:var(--ink-2);letter-spacing:.05em;margin:0 0 26px;font-weight:300;}
+
+  .note{display:flex;gap:8px;align-items:flex-start;font-size:11px;line-height:1.75;color:var(--ink-3);
+    letter-spacing:.04em;border-top:1px dashed var(--line);padding-top:14px;margin-top:22px;}
+  .note b{font-weight:400;color:var(--gold);flex:none;}
+
+  .btn{display:block;width:100%;border:1px solid rgba(163,133,94,.5);
+    background:linear-gradient(180deg,#a8895f,#997a51);color:#fdf9f1;font-family:inherit;
+    font-size:14px;letter-spacing:.22em;padding:15px 10px;border-radius:2px;cursor:pointer;
+    transition:transform .2s ease,filter .3s ease;box-shadow:0 10px 22px -14px rgba(120,90,55,.9);}
+  .btn:hover{filter:brightness(1.04);}
+  .btn:active{transform:translateY(1px);}
+  .btn-ghost{background:none;border:1px solid var(--line);color:var(--ink-2);box-shadow:none;font-size:12px;letter-spacing:.16em;}
+  .btn-ghost:hover{background:rgba(163,133,94,.06);}
+
+  .meta-row{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;letter-spacing:.14em;color:var(--ink-3);margin-bottom:10px;}
+  .bar{height:2px;background:var(--line);position:relative;margin-bottom:30px;}
+  .bar i{position:absolute;left:0;top:0;height:2px;width:10%;background:linear-gradient(90deg,#b08e60,#8a6b4f);
+    transition:width .45s cubic-bezier(.3,.8,.3,1);}
+
+  .qnum{font-size:11px;letter-spacing:.2em;color:var(--gold);margin:0 0 12px;}
+  .qtext{font-size:19px;line-height:1.75;font-weight:400;letter-spacing:.03em;margin:0 0 24px;}
+  .opts{display:flex;flex-direction:column;gap:10px;}
+  .opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;
+    background:rgba(255,255,255,.55);border:1px solid var(--line);border-radius:2px;padding:14px;
+    font-family:inherit;font-size:13.5px;line-height:1.7;color:var(--ink);cursor:pointer;
+    transition:border-color .25s ease,background .25s ease,transform .15s ease;}
+  .opt:hover{border-color:rgba(163,133,94,.55);background:#fffdf7;}
+  .opt .lab{flex:none;width:20px;height:20px;border:1px solid rgba(163,133,94,.45);border-radius:50%;
+    font-size:10px;color:var(--gold);display:flex;align-items:center;justify-content:center;margin-top:1px;transition:all .25s ease;}
+  .opt span.txt{display:block;flex:1;}
+  .opt.chosen{border-color:var(--gold);background:#fffdf6;transform:scale(.995);}
+  .opt.chosen .lab{background:var(--gold);border-color:var(--gold);color:#fff;}
+
+  .quiz-foot{display:flex;justify-content:space-between;align-items:center;margin-top:22px;padding-top:16px;border-top:1px dashed var(--line);}
+  .linkbtn{background:none;border:none;padding:0;font-family:inherit;font-size:11.5px;letter-spacing:.12em;color:var(--ink-3);cursor:pointer;}
+  .linkbtn:hover{color:var(--gold);}
+  .linkbtn[disabled]{opacity:.25;cursor:default;}
+
+  /* 结果 */
+  .result-city{font-size:40px;font-weight:500;letter-spacing:.18em;line-height:1.25;margin:6px 0 6px;}
+  .en{font-size:10px;letter-spacing:.42em;color:var(--accent);text-transform:uppercase;margin-bottom:16px;font-family:Georgia,serif;}
+
+  .match{display:flex;align-items:baseline;gap:9px;margin:0 0 4px;}
+  .match b{font-size:32px;font-weight:500;color:var(--accent);letter-spacing:.02em;}
+  .match span{font-size:10.5px;letter-spacing:.16em;color:var(--ink-3);}
+
+  .dims{margin:16px 0 20px;padding:16px 0 6px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .dim{display:flex;align-items:center;gap:10px;margin:9px 0;}
+  .dim .nm{flex:none;width:60px;font-size:10.5px;letter-spacing:.08em;color:var(--ink-3);}
+  .dim .track{flex:1;height:3px;background:#eae0cf;border-radius:2px;position:relative;overflow:hidden;}
+  .dim .fill{position:absolute;left:0;top:0;height:3px;width:0;border-radius:2px;
+    background:linear-gradient(90deg,#cbb08c,var(--accent));transition:width 1s cubic-bezier(.25,.8,.3,1);}
+  .dim .pct{flex:none;width:32px;text-align:right;font-size:10px;color:var(--ink-3);letter-spacing:.02em;}
+
+  .essay{font-size:14.5px;line-height:2.15;letter-spacing:.045em;color:#4a4238;margin:0 0 20px;text-align:justify;}
+  .tagpill{display:inline-block;border:1px solid rgba(163,133,94,.4);background:rgba(255,255,255,.5);
+    border-radius:999px;padding:8px 16px;font-size:11.5px;letter-spacing:.14em;color:var(--accent);margin-bottom:18px;}
+  .alts{font-size:11px;letter-spacing:.1em;color:var(--ink-3);margin:0 0 18px;line-height:1.9;}
+  .alts b{font-weight:400;color:var(--ink-2);}
+  .scoreline{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.14em;color:var(--ink-3);
+    border-top:1px solid var(--line);padding-top:14px;margin-bottom:20px;}
+  .scoreline b{font-weight:500;color:var(--accent);letter-spacing:.06em;}
+  .result-actions{display:flex;gap:10px;}
+  .result-actions .btn{flex:1;}
+  .screenshot-hint{text-align:center;font-size:10.5px;letter-spacing:.16em;color:var(--ink-3);margin-top:18px;}
+  .footer-mark{text-align:center;font-size:10px;letter-spacing:.2em;color:#b3a999;margin-top:18px;}
+
+  .animated{animation:rise .5s cubic-bezier(.22,.8,.3,1) both;}
+  @keyframes rise{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
+  @media (max-width:380px){h1{font-size:22px;}.result-city{font-size:34px;}.paper{padding:28px 20px 22px;}}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <section id="view-intro" class="view active">
+    <div class="paper">
+      <p class="kicker">City Test · 完整版</p>
+      <h1>如果城市会挑人，<br>它会在<em>哪一座</em>留下你？</h1>
+      <p class="sub">10 道题 · 8 座城 · 约 2 分钟<br>答完给你匹配度、四维画像和备选城市</p>
+      <div class="hairline"></div>
+      <button class="btn" id="startBtn">开 始 测 试</button>
+      <div class="note">
+        <b>✦</b><span>趣味测试，仅供玩乐，无科学依据。不必当真，当作一次安静的自问就好。</span>
+      </div>
+    </div>
+    <p class="footer-mark">慢 慢 来 · 也 很 好</p>
+  </section>
+
+  <section id="view-quiz" class="view">
+    <div class="paper">
+      <div class="meta-row"><span id="progressText">01 / 10</span><span>CITY TEST</span></div>
+      <div class="bar"><i id="progressBar"></i></div>
+      <div id="quizBody"></div>
+    </div>
+    <p class="footer-mark">凭 第 一 感 觉 选 就 好</p>
+  </section>
+
+  <section id="view-result" class="view">
+    <div class="paper">
+      <p class="kicker">Your City · 结果</p>
+      <div id="resultBody"></div>
+      <div class="result-actions">
+        <button class="btn btn-ghost" id="restartBtn">再 测 一 次</button>
+        <button class="btn" id="shareBtn">保 存 这 张 卡</button>
+      </div>
+      <div class="note">
+        <b>✦</b><span>本测试只是趣味娱乐，不代表真实适配。真正适合你的城市，往往是你走进去那天，忽然觉得「可以慢一点」的地方。</span>
+      </div>
+      <p class="screenshot-hint">长 按 截 图 ，留 在 相 册 里</p>
+    </div>
+    <p class="footer-mark">趣味测试 · 仅供玩乐 · 无科学依据</p>
+  </section>
+
+</div>
+
+<script>
+/* ===== 题库 ===== */
+const QUESTIONS = [
+  { q: '如果一整年的天气可以由你决定——', o: [
+    '夏天长一点、热一点，夜里十点街上还亮着灯',
+    '四季分明，秋天高远干燥，冬天屋里有暖气',
+    '雨水多一些，空气总是软软的，衣服晾三天才干',
+    '常年二十度，阳光温和，花开得不太守时']},
+  { q: '下班走出写字楼的那一刻，你最想要——', o: [
+    '灯还亮着，人和店都醒着，随便逛逛再回家',
+    '顺路买点菜，回家开火，天黑透前吃完',
+    '骑车十几分钟到河边，坐着看一会儿水',
+    '走路五分钟到家，换鞋、烧水、把窗推开']},
+  { q: '如果只能留住一种味道——', o: [
+    '深夜的火锅烧烤，人多，越晚越香',
+    '一碗牛肉面，汤厚辣子红，吃完额头冒汗',
+    '清粥小菜，一碟酱菜，一杯淡茶',
+    '一碗甜汤、一块糕，甜得很轻']},
+  { q: '每天在路上花多久，你还能接受——', o: [
+    '一小时也行，只要这条线通向更好的地方',
+    '四十分钟，地铁上正好读完一章',
+    '二十分钟，骑车，路上有树',
+    '十分钟以内，最好走路就到']},
+  { q: '周五的晚上，你更想——', o: [
+    '一屋子人，吵一点也没关系',
+    '三五个人，吃饭聊天到十一点',
+    '一个人看场电影，回家路上买束花',
+    '谁也不见，关灯，听歌，发呆']},
+  { q: '关于房租，你的底线是——', o: [
+    '贵一点没关系，换来的是地段和机会',
+    '占收入三分之一，能接受，但要住得舒服',
+    '宁可住远一点、小一点，也想省下来',
+    '最好低到我不必为它工作']},
+  { q: '你理想中的街道是——', o: [
+    '永远有人，永远有店开着，凌晨也买得到东西',
+    '白天热闹，夜里安静，边界清楚',
+    '有梧桐、有旧墙，有几家开了很久的小店',
+    '走十分钟遇不到人，只有晒太阳的老人和狗']},
+  { q: '周末如果完全属于你——', o: [
+    '看展、看演出、探店，城市越大越好',
+    '找个公园躺着，或者去爬一座山',
+    '在家煮饭、擦桌子、把植物浇一遍',
+    '坐在窗边写点东西，一下午就过去了']},
+  { q: '如果一年里有一季可以更长——', o: [
+    '夏，热烈漫长，汗和水',
+    '秋，天高风干，适合走很远的路',
+    '春，潮湿发芽，衣服晾不干',
+    '冬，冷得干净，屋里有暖气，人很少出门']},
+  { q: '如果只能选一样——', o: [
+    '一份能往上走的工作，风景以后再看',
+    '两者都要，通勤路上能看见山或海',
+    '一份够生活的工作，和每天看得见的天',
+    '风景，和一段不必赶时间的生活']}
+];
+
+const LETTERS = ['A','B','C','D'];
+const SCORES = [4,3,2,1];
+
+/* 四维画像：每维由若干题构成 */
+const DIMS = [
+  { name:'生活节奏', qs:[1,3,8] },
+  { name:'社交密度', qs:[2,4,6] },
+  { name:'自然亲近', qs:[0,7] },
+  { name:'冒险程度', qs:[5,9] }
+];
+
+const CITIES = [
+  { name:'上海', en:'Shanghai', min:38, max:40, center:39, accent:'#8a6b4f',
+    essay:'你适合一座不肯睡的城市。末班地铁里还有人补妆，便利店凌晨两点仍亮着，你加班到很晚推门出去，街上依旧有人陪你走一段。这里的风是热的，机会是密的，人心是快的。你会累，却还不甘心太早安静下来。',
+    tag:'把日子过成一场长跑' },
+  { name:'北京', en:'Beijing', min:34, max:37, center:35.5, accent:'#6e6a63',
+    essay:'北方的天很高，风把云推得很快，秋天一过就是干脆的冷；屋里有暖气，窗外是很远的落日。你在这样的城市里学会把话说清楚，也学会一个人走很长的路。它不温柔，但它辽阔，装得下你那些还没想明白的野心。',
+    tag:'风很大，路很宽，心可以野一点' },
+  { name:'杭州', en:'Hangzhou', min:30, max:33, center:31.5, accent:'#6f8272',
+    essay:'你适合一座有水的城市。清晨湖上有雾，桂花落进自行车筐，写字楼的灯亮着，拐个弯却能看见山。你在忙碌与散步之间来回，把日子过得不急不缓。这里湿润、体面、带点书卷气，允许你一边努力，一边保留一点浪漫。',
+    tag:'一半烟火，一半山水' },
+  { name:'成都', en:'Chengdu', min:26, max:29, center:27.5, accent:'#a8785a',
+    essay:'你适合一座把慢写进骨子里的城。下午三点的茶馆仍坐满人，太阳一出来，草坪上就长满了躺着的人。你可以在这里把紧绷的弦松掉一些：吃一顿热辣的饭，走一段不赶时间的路，然后发现生活不必每分钟都有用。',
+    tag:'把日子泡进盖碗茶里' },
+  { name:'青岛', en:'Qingdao', min:22, max:25, center:23.5, accent:'#5f7f8a',
+    essay:'你适合一座有海风穿过的城市。夏天不算太热，红瓦铺在坡上，海在路的尽头，下班骑车二十分钟就能看见水面发亮。这里的人说话直，啤酒是凉的，日子是松的。你会慢慢学会：再要紧的事，也可以先吹会儿风。',
+    tag:'海在尽头，日子在坡上' },
+  { name:'西安', en:"Xi'an", min:18, max:21, center:19.5, accent:'#8a6a52',
+    essay:'你适合一座有厚度的城。城墙一圈圈围着旧时光，面馆的汤滚着，辣子红得踏实，夜里鼓楼亮起灯，你会觉得时间在这里是可以慢慢走的。它不轻盈，却让人心里稳，你会在这座城里，把慌张一点一点放下。',
+    tag:'在城墙根下，把时间走慢' },
+  { name:'扬州', en:'Yangzhou', min:14, max:17, center:15.5, accent:'#7d8a78',
+    essay:'你适合一座安静的小城。早上皮包水，晚上水包皮，巷子窄，墙很旧，园林里有一池不动的水。街上不吵，熟人很多，走几步就遇见一家开了三十年的店。你会在这里过很轻的日子：不争不赶，把三餐吃出滋味，就很好。',
+    tag:'小城无事，慢慢欢喜' },
+  { name:'昆明', en:'Kunming', min:10, max:13, center:11.5, accent:'#a98a5e',
+    essay:'你适合一座四季都不太用力的城。阳光常年温和，花开得不太守时，冬天一件薄外套就够。菜市场的花比菜多，人说话慢，下午的太阳晒得人发懒。你会在这里彻底松下来——原来生活也可以只是晒晒太阳、看看云。',
+    tag:'四季如春，慢慢生活' }
+];
+
+const state = { idx:0, answers:[] };
+const el = id => document.getElementById(id);
+const views = { intro:el('view-intro'), quiz:el('view-quiz'), result:el('view-result') };
+
+function show(name){
+  Object.keys(views).forEach(k => views[k].classList.toggle('active', k === name));
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+function animate(node){
+  node.classList.remove('animated');
+  void node.offsetWidth;
+  node.classList.add('animated');
+}
+
+function renderQuestion(){
+  const q = QUESTIONS[state.idx];
+  el('progressText').textContent = String(state.idx + 1).padStart(2,'0') + ' / 10';
+  el('progressBar').style.width = (state.idx / 10 * 100 + 10) + '%';
+
+  const body = el('quizBody');
+  body.innerHTML =
+    '<p class="qnum">Q' + String(state.idx + 1).padStart(2,'0') + '</p>' +
+    '<p class="qtext">' + q.q + '</p>' +
+    '<div class="opts">' + q.o.map((t,i) =>
+      '<button class="opt" data-i="' + i + '">' +
+        '<span class="lab">' + LETTERS[i] + '</span><span class="txt">' + t + '</span>' +
+      '</button>').join('') + '</div>' +
+    '<div class="quiz-foot">' +
+      '<button class="linkbtn" id="backBtn"' + (state.idx === 0 ? ' disabled' : '') + '>← 上一题</button>' +
+      '<span class="linkbtn" style="cursor:default">凭第一感觉</span>' +
+    '</div>';
+
+  body.querySelectorAll('.opt').forEach(btn => {
+    btn.addEventListener('click', () => choose(Number(btn.dataset.i), btn));
+  });
+  el('backBtn').addEventListener('click', back);
+  animate(body);
+}
+
+function choose(i, btn){
+  if (btn.parentElement.dataset.locked) return;
+  btn.parentElement.dataset.locked = '1';
+  state.answers[state.idx] = i;
+  btn.classList.add('chosen');
+  setTimeout(() => {
+    if (state.idx < QUESTIONS.length - 1){ state.idx++; renderQuestion(); }
+    else { renderResult(); }
+  }, 320);
+}
+
+function back(){ if (state.idx === 0) return; state.idx--; renderQuestion(); }
+
+function renderResult(){
+  const total = state.answers.reduce((s,a) => s + SCORES[a], 0);
+  const city = CITIES.find(c => total >= c.min && total <= c.max) || CITIES[CITIES.length - 1];
+  document.documentElement.style.setProperty('--accent', city.accent);
+
+  /* 匹配度：离城市中心越近越高 */
+  let match = Math.round(100 - Math.abs(total - city.center) * 3);
+  match = Math.max(78, Math.min(99, match));
+
+  /* 四维画像 */
+  const dimsHTML = DIMS.map(d => {
+    const sum = d.qs.reduce((s,q) => s + SCORES[state.answers[q]], 0);
+    const pct = Math.round((sum - d.qs.length) / (d.qs.length * 3) * 100);
+    return '<div class="dim"><span class="nm">' + d.name + '</span>' +
+      '<span class="track"><i class="fill" data-w="' + pct + '"></i></span>' +
+      '<span class="pct">' + pct + '</span></div>';
+  }).join('');
+
+  /* 备选城市：按中心距离取最近的两座 */
+  const alts = CITIES.filter(c => c.name !== city.name)
+    .sort((a,b) => Math.abs(total - a.center) - Math.abs(total - b.center))
+    .slice(0,2).map(c => c.name).join(' · ');
+
+  const body = el('resultBody');
+  body.innerHTML =
+    '<div class="result-city">' + city.name + '</div>' +
+    '<div class="en">' + city.en + '</div>' +
+    '<div class="match"><b>' + match + '%</b><span>匹配度</span></div>' +
+    '<div class="dims">' + dimsHTML + '</div>' +
+    '<p class="essay">' + city.essay + '</p>' +
+    '<div class="tagpill">「 ' + city.tag + ' 」</div>' +
+    '<div class="alts">同频城市 <b>' + alts + '</b></div>' +
+    '<div class="scoreline"><span>城市指数</span><b>' + total + ' / 40</b></div>';
+
+  show('result');
+  animate(body);
+  setTimeout(() => {
+    body.querySelectorAll('.fill').forEach(f => { f.style.width = f.dataset.w + '%'; });
+  }, 120);
+}
+
+el('startBtn').addEventListener('click', () => {
+  state.idx = 0; state.answers = []; renderQuestion(); show('quiz');
+});
+el('restartBtn').addEventListener('click', () => {
+  state.idx = 0; state.answers = []; renderQuestion(); show('quiz');
+});
+el('shareBtn').addEventListener('click', () => {
+  const tip = document.createElement('div');
+  tip.textContent = '长按页面截图，就能把这张卡片存下来';
+  tip.style.cssText = 'position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:rgba(59,52,43,.9);color:#fbf7ee;font-size:12px;letter-spacing:.1em;padding:11px 18px;border-radius:999px;z-index:99;transition:opacity .4s ease;';
+  document.body.appendChild(tip);
+  setTimeout(() => { tip.style.opacity = '0'; }, 1700);
+  setTimeout(() => { tip.remove(); }, 2200);
+});
+</script>
+</body>
+</html>
