@@ -131,18 +131,18 @@
     <div class="paper">
       <p class="kicker">Private Access · 专属入口</p>
       <h1>先说一句：<br>这是你一个人的<em>投胎通道</em></h1>
-      <p class="sub">请输入购买后收到的验证码<br>一码一人，做完可以反复回看</p>
+      <p class="sub">请输入下单后收到的口令<br>输一次就记住，做完可以反复回看</p>
       <div class="hairline"></div>
       <div class="codebox">
-        <label>验 证 码</label>
+        <label>口 令</label>
         <input id="codeInput" class="codeinput" type="text" inputmode="text"
                autocomplete="off" autocapitalize="characters" spellcheck="false"
-               maxlength="12" placeholder="例如 TT7K2M">
+               maxlength="12" placeholder="输入口令">
       </div>
       <button class="btn" id="gateBtn">进 入 测 试</button>
       <p class="err" id="gateErr"></p>
       <div class="note">
-        <b>✦</b><span>验证码仅供购买者本人使用。没收到或者填不对，直接私信我，看到就补。</span>
+        <b>✦</b><span>口令只给买过的人，别转给朋友哈。填不对就直接私信我，看到就补。</span>
       </div>
     </div>
     <p class="footer-mark">趣味测试 · 仅供玩乐 · 无科学依据</p>
@@ -193,9 +193,12 @@
 </div>
 
 <script>
-/* ===== 验证码池：一单一码，可随时增删 ===== */
+/* ===== 口令池 ===== */
+/* 第 1 个 TOUTAI26 是"统一口令"：所有买家共用，自动发货直接写这一条，
+   不用一单一发。下面其余为一单一码的备用码，想手发也不冲突。 */
 const CODES = [
-  'TT7K2M','TT9F4Q','TT3R8X','TT5N6B','TT2W7H','TT8D3Z',
+  'TOUTAI26',
+  'TT9F4Q','TT3R8X','TT5N6B','TT2W7H','TT8D3Z',
   'TT6P9L','TT4Y5V','TT7C2N','TT1Q8R','TT5J3K','TT9S6T',
   'TT2G7M','TT8B4F','TT6V9D','TT3X5P','TT7N1W','TT4H8L',
   'TT9M2C','TT5K7Y','TT8R3Q','TT2F6B','TT6T4Z','TT3D9J'
