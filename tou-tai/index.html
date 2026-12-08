@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>下辈子投胎当什么 · 趣味测试</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@300;400;500;600;700&display=swap">
+<style>
+  :root{
+    --paper:#f3ede1; --card:#fbf7ee; --ink:#3b342b; --ink-2:#6d6357; --ink-3:#a2988a;
+    --line:#e4dac7; --gold:#a3855e; --accent:#8a6b4f;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    min-height:100vh;
+    background:radial-gradient(120% 80% at 50% -10%, #faf6ec 0%, #f3ede1 45%, #ece4d6 100%);
+    font-family:"Noto Serif SC","Songti SC","STSong",Georgia,serif;color:var(--ink);
+    display:flex;justify-content:center;align-items:flex-start;
+    padding:22px 16px calc(34px + env(safe-area-inset-bottom));
+    -webkit-font-smoothing:antialiased;
+  }
+  .app{width:100%;max-width:432px;}
+  .view{display:none;}
+  .view.active{display:block;}
+
+  .paper{
+    position:relative;background:var(--card);border:1px solid var(--line);border-radius:3px;
+    padding:34px 26px 26px;
+    box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 18px 38px -26px rgba(80,64,44,.55),0 2px 6px rgba(80,64,44,.05);
+    overflow:hidden;
+  }
+  .paper::before{content:"";position:absolute;inset:7px;border:1px solid rgba(163,133,94,.18);border-radius:2px;pointer-events:none;}
+  .paper::after{content:"";position:absolute;right:-40px;top:-40px;width:120px;height:120px;border-radius:50%;
+    background:radial-gradient(circle,rgba(163,133,94,.10),rgba(163,133,94,0) 70%);pointer-events:none;}
+
+  .kicker{font-size:10px;letter-spacing:.28em;color:var(--ink-3);text-transform:uppercase;margin:0 0 20px;}
+  .hairline{height:1px;background:linear-gradient(90deg,rgba(163,133,94,.55),rgba(163,133,94,0));margin:0 0 22px;}
+  h1{font-size:25px;line-height:1.55;font-weight:500;letter-spacing:.03em;margin:0 0 14px;}
+  h1 em{font-style:normal;color:var(--gold);}
+  .sub{font-size:13px;line-height:1.9;color:var(--ink-2);letter-spacing:.05em;margin:0 0 26px;font-weight:300;}
+
+  .note{display:flex;gap:8px;align-items:flex-start;font-size:11px;line-height:1.75;color:var(--ink-3);
+    letter-spacing:.04em;border-top:1px dashed var(--line);padding-top:14px;margin-top:22px;}
+  .note b{font-weight:400;color:var(--gold);flex:none;}
+
+  .btn{display:block;width:100%;border:1px solid rgba(163,133,94,.5);
+    background:linear-gradient(180deg,#a8895f,#997a51);color:#fdf9f1;font-family:inherit;
+    font-size:14px;letter-spacing:.22em;padding:15px 10px;border-radius:2px;cursor:pointer;
+    transition:transform .2s ease,filter .3s ease;box-shadow:0 10px 22px -14px rgba(120,90,55,.9);}
+  .btn:hover{filter:brightness(1.04);}
+  .btn:active{transform:translateY(1px);}
+  .btn-ghost{background:none;border:1px solid var(--line);color:var(--ink-2);box-shadow:none;font-size:12px;letter-spacing:.16em;}
+
+  /* 验证码 */
+  .codebox{margin:0 0 16px;}
+  .codebox label{display:block;font-size:10.5px;letter-spacing:.2em;color:var(--ink-3);margin-bottom:9px;}
+  .codeinput{
+    width:100%;font-family:Georgia,"Noto Serif SC",serif;font-size:20px;letter-spacing:.32em;
+    text-align:center;padding:14px 10px;border:1px solid var(--line);border-radius:2px;
+    background:rgba(255,255,255,.6);color:var(--ink);outline:none;text-transform:uppercase;
+    transition:border-color .25s ease,background .25s ease;
+  }
+  .codeinput:focus{border-color:var(--gold);background:#fffdf6;}
+  .codeinput::placeholder{letter-spacing:.16em;font-size:13px;color:#c3b8a6;}
+  .err{font-size:11.5px;letter-spacing:.08em;color:#b0725a;margin:10px 0 0;min-height:16px;line-height:1.6;}
+  .shake{animation:shake .38s ease;}
+  @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+
+  .meta-row{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;letter-spacing:.14em;color:var(--ink-3);margin-bottom:10px;}
+  .bar{height:2px;background:var(--line);position:relative;margin-bottom:30px;}
+  .bar i{position:absolute;left:0;top:0;height:2px;width:10%;background:linear-gradient(90deg,#b08e60,#8a6b4f);
+    transition:width .45s cubic-bezier(.3,.8,.3,1);}
+
+  .qnum{font-size:11px;letter-spacing:.2em;color:var(--gold);margin:0 0 12px;}
+  .qtext{font-size:19px;line-height:1.75;font-weight:400;letter-spacing:.03em;margin:0 0 24px;}
+  .opts{display:flex;flex-direction:column;gap:10px;}
+  .opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;
+    background:rgba(255,255,255,.55);border:1px solid var(--line);border-radius:2px;padding:14px;
+    font-family:inherit;font-size:13.5px;line-height:1.7;color:var(--ink);cursor:pointer;
+    transition:border-color .25s ease,background .25s ease,transform .15s ease;}
+  .opt:hover{border-color:rgba(163,133,94,.55);background:#fffdf7;}
+  .opt .lab{flex:none;width:20px;height:20px;border:1px solid rgba(163,133,94,.45);border-radius:50%;
+    font-size:10px;color:var(--gold);display:flex;align-items:center;justify-content:center;margin-top:1px;transition:all .25s ease;}
+  .opt span.txt{display:block;flex:1;}
+  .opt.chosen{border-color:var(--gold);background:#fffdf6;transform:scale(.995);}
+  .opt.chosen .lab{background:var(--gold);border-color:var(--gold);color:#fff;}
+
+  .quiz-foot{display:flex;justify-content:space-between;align-items:center;margin-top:22px;padding-top:16px;border-top:1px dashed var(--line);}
+  .linkbtn{background:none;border:none;padding:0;font-family:inherit;font-size:11.5px;letter-spacing:.12em;color:var(--ink-3);cursor:pointer;}
+  .linkbtn:hover{color:var(--gold);}
+  .linkbtn[disabled]{opacity:.25;cursor:default;}
+
+  .result-city{font-size:34px;font-weight:500;letter-spacing:.12em;line-height:1.35;margin:6px 0 6px;}
+  .en{font-size:10px;letter-spacing:.4em;color:var(--accent);text-transform:uppercase;margin-bottom:16px;font-family:Georgia,serif;}
+  .match{display:flex;align-items:baseline;gap:9px;margin:0 0 4px;}
+  .match b{font-size:32px;font-weight:500;color:var(--accent);}
+  .match span{font-size:10.5px;letter-spacing:.16em;color:var(--ink-3);}
+  .dims{margin:16px 0 20px;padding:16px 0 6px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .dim{display:flex;align-items:center;gap:10px;margin:9px 0;}
+  .dim .nm{flex:none;width:62px;font-size:10.5px;letter-spacing:.08em;color:var(--ink-3);}
+  .dim .track{flex:1;height:3px;background:#eae0cf;border-radius:2px;position:relative;overflow:hidden;}
+  .dim .fill{position:absolute;left:0;top:0;height:3px;width:0;border-radius:2px;
+    background:linear-gradient(90deg,#cbb08c,var(--accent));transition:width 1s cubic-bezier(.25,.8,.3,1);}
+  .dim .pct{flex:none;width:32px;text-align:right;font-size:10px;color:var(--ink-3);}
+
+  .essay{font-size:14.5px;line-height:2.15;letter-spacing:.045em;color:#4a4238;margin:0 0 18px;text-align:justify;}
+  .tagpill{display:inline-block;border:1px solid rgba(163,133,94,.4);background:rgba(255,255,255,.5);
+    border-radius:999px;padding:8px 16px;font-size:11.5px;letter-spacing:.1em;color:var(--accent);margin-bottom:18px;}
+  .alts{font-size:11px;letter-spacing:.1em;color:var(--ink-3);margin:0 0 16px;line-height:1.9;}
+  .alts b{font-weight:400;color:var(--ink-2);}
+  .scoreline{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.14em;color:var(--ink-3);
+    border-top:1px solid var(--line);padding-top:14px;margin-bottom:20px;}
+  .scoreline b{font-weight:500;color:var(--accent);}
+  .result-actions{display:flex;gap:10px;}
+  .result-actions .btn{flex:1;}
+  .screenshot-hint{text-align:center;font-size:10.5px;letter-spacing:.16em;color:var(--ink-3);margin-top:18px;}
+  .footer-mark{text-align:center;font-size:10px;letter-spacing:.2em;color:#b3a999;margin-top:18px;}
+
+  .animated{animation:rise .5s cubic-bezier(.22,.8,.3,1) both;}
+  @keyframes rise{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
+  @media (max-width:380px){h1{font-size:22px;}.result-city{font-size:29px;}.paper{padding:28px 20px 22px;}}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- 验证码 -->
+  <section id="view-gate" class="view active">
+    <div class="paper">
+      <p class="kicker">Private Access · 专属入口</p>
+      <h1>先说一句：<br>这是你一个人的<em>投胎通道</em></h1>
+      <p class="sub">请输入购买后收到的验证码<br>一码一人，做完可以反复回看</p>
+      <div class="hairline"></div>
+      <div class="codebox">
+        <label>验 证 码</label>
+        <input id="codeInput" class="codeinput" type="text" inputmode="text"
+               autocomplete="off" autocapitalize="characters" spellcheck="false"
+               maxlength="12" placeholder="例如 TT7K2M">
+      </div>
+      <button class="btn" id="gateBtn">进 入 测 试</button>
+      <p class="err" id="gateErr"></p>
+      <div class="note">
+        <b>✦</b><span>验证码仅供购买者本人使用。没收到或者填不对，直接私信我，看到就补。</span>
+      </div>
+    </div>
+    <p class="footer-mark">趣味测试 · 仅供玩乐 · 无科学依据</p>
+  </section>
+
+  <!-- 封面 -->
+  <section id="view-intro" class="view">
+    <div class="paper">
+      <p class="kicker">Reborn Test · 投胎测试</p>
+      <h1>不想做人了，<br>下辈子想当<em>什么</em>？</h1>
+      <p class="sub">10 道题 · 8 种投胎结果 · 约 2 分钟<br>不用努力，测一个你可以什么都不做的身份</p>
+      <div class="hairline"></div>
+      <button class="btn" id="startBtn">开 始 投 胎</button>
+      <div class="note">
+        <b>✦</b><span>趣味测试，仅供玩乐，无科学依据。这里没有好坏，只有你更想怎么待着。</span>
+      </div>
+    </div>
+    <p class="footer-mark">慢 慢 来 · 也 很 好</p>
+  </section>
+
+  <!-- 答题 -->
+  <section id="view-quiz" class="view">
+    <div class="paper">
+      <div class="meta-row"><span id="progressText">01 / 10</span><span>REBORN TEST</span></div>
+      <div class="bar"><i id="progressBar"></i></div>
+      <div id="quizBody"></div>
+    </div>
+    <p class="footer-mark">凭 第 一 感 觉 选 就 好</p>
+  </section>
+
+  <!-- 结果 -->
+  <section id="view-result" class="view">
+    <div class="paper">
+      <p class="kicker">Your Next Life · 结果</p>
+      <div id="resultBody"></div>
+      <div class="result-actions">
+        <button class="btn btn-ghost" id="restartBtn">再 投 一 次</button>
+        <button class="btn" id="shareBtn">保 存 这 张 卡</button>
+      </div>
+      <div class="note">
+        <b>✦</b><span>本测试只是趣味娱乐，不构成任何人生建议。八种身份没有高低，只是八种待着的方式。</span>
+      </div>
+      <p class="screenshot-hint">长 按 截 图 ，留 在 相 册 里</p>
+    </div>
+    <p class="footer-mark">趣味测试 · 仅供玩乐 · 无科学依据</p>
+  </section>
+
+</div>
+
+<script>
+/* ===== 验证码池：一单一码，可随时增删 ===== */
+const CODES = [
+  'TT7K2M','TT9F4Q','TT3R8X','TT5N6B','TT2W7H','TT8D3Z',
+  'TT6P9L','TT4Y5V','TT7C2N','TT1Q8R','TT5J3K','TT9S6T',
+  'TT2G7M','TT8B4F','TT6V9D','TT3X5P','TT7N1W','TT4H8L',
+  'TT9M2C','TT5K7Y','TT8R3Q','TT2F6B','TT6T4Z','TT3D9J'
+];
+
+const QUESTIONS = [
+  { q:'下辈子睁眼的第一秒，你希望——', o:[
+    '有人在旁边说“你终于醒了”',
+    '窗外很吵，但都是热闹的声音',
+    '只有风吹过来，没有人说话',
+    '什么都听不见，很安静']},
+  { q:'你希望自己的“上班时间”是——', o:[
+    '24 小时，谁需要我我都在',
+    '白天忙，晚上准时收工',
+    '只在夜里出现',
+    '没有“上班”这回事']},
+  { q:'关于吃，你希望——', o:[
+    '有人天天准时投喂，还怕我吃腻',
+    '自己找得到好吃的，饿了就有',
+    '有点露水、有点阳光就够',
+    '不吃也行，反正不会饿']},
+  { q:'如果一整天没人理你，你会——', o:[
+    '有点难受，主动去找人',
+    '有点空，但会给自己找点事',
+    '正好，清净',
+    '太好了，希望明天也这样']},
+  { q:'你最想被怎么记住——', o:[
+    '“有它在就安心”',
+    '“那家伙有点意思”',
+    '“好像见过，记不清了”',
+    '“它一直都在那儿”']},
+  { q:'关于“家”，你更想要——', o:[
+    '一个谁都能进来的地方',
+    '一扇看得见街的小窗',
+    '一片没有边界的空地',
+    '一个谁也找不到的缝隙']},
+  { q:'如果有人对你说“谢谢”，你会——', o:[
+    '特别开心，还想再帮一次',
+    '有点不好意思，摆摆手',
+    '愣一下，然后继续做自己的事',
+    '觉得没必要，本来也不是为这个']},
+  { q:'你希望一天里有多少时间被看见——', o:[
+    '最好一直有人在看',
+    '关键的时候被看见就行',
+    '偶尔被拍下来一张就好',
+    '最好一张也别拍']},
+  { q:'下辈子遇到下雨，你想——', o:[
+    '站在雨里，等人来躲',
+    '找个屋檐，看雨',
+    '淋一会儿再走',
+    '就在水里，雨和我没关系']},
+  { q:'最后一个问题：你想活多久——', o:[
+    '很久很久，最好一直在',
+    '刚好够用就行',
+    '一季就好',
+    '无所谓，时间对我没意义']}
+];
+
+const LETTERS = ['A','B','C','D'];
+const SCORES = [4,3,2,1];
+
+const DIMS = [
+  { name:'连接度', qs:[0,1,3,6] },
+  { name:'显眼度', qs:[4,7] },
+  { name:'自由值', qs:[5,9] },
+  { name:'松弛度', qs:[2,8] }
+];
+
+const BEINGS = [
+  { name:'便利店自动贩卖机', en:'Vending Machine', min:38, max:40, center:39, accent:'#7d8a78',
+    essay:'下辈子你是一台 24 小时亮着的贩卖机，在某个地铁口。凌晨三点有人来买一瓶水，你不催；加班的人蹲在旁边吃关东煮，你也不催。你没什么野心，只想一直亮着——因为你知道，总有人需要在深夜看见一点光。',
+    tag:'叮——请取走你的热咖啡。' },
+  { name:'流浪橘猫', en:'Stray Cat', min:34, max:37, center:35.5, accent:'#c08247',
+    essay:'你是一只很会过日子的橘猫。谁家门口晒太阳，谁的电动车座垫软，你都门儿清。你不属于任何人，可每条街都有人给你留一口饭。你走路带风，被摸两下就跑，跑两步又回头——你不是不需要人，你只是要自己决定什么时候靠近。',
+    tag:'摸两下可以，抱走不行。' },
+  { name:'猫头鹰', en:'Owl', min:30, max:33, center:31.5, accent:'#6e6a63',
+    essay:'你是一只夜里上班的猫头鹰。别人睡了，你才刚醒。你不爱凑热闹，但什么都看在眼里；在树上待一整晚，只在有人真的需要的时候，轻轻叫一声。你的温柔是安静的、准时的、不解释的。',
+    tag:'我看见了，你睡吧。' },
+  { name:'山间野鹿', en:'Deer', min:26, max:29, center:27.5, accent:'#8a6a52',
+    essay:'你是一只住在半山腰的鹿。你怕生，但好奇；听见动静先跑，跑远了又回头看。你不喜欢被安排，喜欢自己找一条路，哪怕绕远。你跑起来的样子很好看，但你自己不知道。',
+    tag:'我不是不理你，我先跑两步。' },
+  { name:'蒲公英', en:'Dandelion', min:22, max:25, center:23.5, accent:'#b0a06a',
+    essay:'你是一株蒲公英。风来了就走，落哪儿都行，落地就长。你不计划太远的事，也不太怕离散——被吹散不是结束，是去了更多地方。你轻，但你不虚。',
+    tag:'到哪儿算哪儿。' },
+  { name:'天上的积云', en:'Cloud', min:18, max:21, center:19.5, accent:'#8f9aa3',
+    essay:'你是一朵很慢的云。不下雨，也不挡太阳，就慢慢飘着，看下面的人赶地铁、排队、吵架、和好。你什么都看见了，但什么都不插手。偶尔有人抬头说一句“今天的云真好看”，那就是你一天里最好的事。',
+    tag:'今天的云，还行吧。' },
+  { name:'深海小水母', en:'Jellyfish', min:14, max:17, center:15.5, accent:'#7f8fa6',
+    essay:'你是一只自己会发光的小水母。你在很深很深的地方，没人给你鼓掌，也没人打扰你。你一张一合地漂着，亮给自己看。有人一辈子都遇不到你——但你不需要被遇到，你也一直亮着。',
+    tag:'不用找我，我挺好的。' },
+  { name:'溪流里的小石头', en:'Pebble', min:10, max:13, center:11.5, accent:'#8a8069',
+    essay:'你是一块很圆的小石头，躺在溪水底下。水流过你，鱼绕过你，苔藓慢慢爬上来。你什么都不用做，也不会坏掉。有人把你捡起来看了看，又放回去——你连“被带走”都不需要。你下辈子的任务，就是待着。',
+    tag:'我就待着，你随意。' }
+];
+
+const state = { idx:0, answers:[] };
+const el = id => document.getElementById(id);
+const views = {
+  gate:el('view-gate'), intro:el('view-intro'),
+  quiz:el('view-quiz'), result:el('view-result')
+};
+
+function show(name){
+  Object.keys(views).forEach(k => views[k].classList.toggle('active', k === name));
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+function animate(node){
+  node.classList.remove('animated');
+  void node.offsetWidth;
+  node.classList.add('animated');
+}
+
+/* ===== 验证码 ===== */
+const PASS_KEY = 'reborn_pass_v1';
+
+function checkCode(raw){
+  const c = raw.toUpperCase().replace(/[^A-Z0-9]/g,'');
+  return CODES.indexOf(c) > -1;
+}
+
+function unlock(){
+  try{ localStorage.setItem(PASS_KEY, '1'); }catch(e){}
+  show('intro');
+}
+
+el('gateBtn').addEventListener('click', () => {
+  const v = el('codeInput').value;
+  if (!v.trim()){
+    el('gateErr').textContent = '先填一下验证码吧。';
+    return;
+  }
+  if (checkCode(v)){
+    el('gateErr').textContent = '';
+    unlock();
+  } else {
+    el('gateErr').textContent = '这串码对不上。检查一下，或者直接私信我。';
+    el('codeInput').classList.add('shake');
+    setTimeout(() => el('codeInput').classList.remove('shake'), 400);
+  }
+});
+
+el('codeInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') el('gateBtn').click();
+});
+
+(function autoUnlock(){
+  try{
+    if (localStorage.getItem(PASS_KEY) === '1') show('intro');
+  }catch(e){}
+})();
+
+/* ===== 答题 ===== */
+function renderQuestion(){
+  const q = QUESTIONS[state.idx];
+  el('progressText').textContent = String(state.idx + 1).padStart(2,'0') + ' / 10';
+  el('progressBar').style.width = (state.idx / 10 * 100 + 10) + '%';
+
+  const body = el('quizBody');
+  body.innerHTML =
+    '<p class="qnum">Q' + String(state.idx + 1).padStart(2,'0') + '</p>' +
+    '<p class="qtext">' + q.q + '</p>' +
+    '<div class="opts">' + q.o.map((t,i) =>
+      '<button class="opt" data-i="' + i + '">' +
+        '<span class="lab">' + LETTERS[i] + '</span><span class="txt">' + t + '</span>' +
+      '</button>').join('') + '</div>' +
+    '<div class="quiz-foot">' +
+      '<button class="linkbtn" id="backBtn"' + (state.idx === 0 ? ' disabled' : '') + '>← 上一题</button>' +
+      '<span class="linkbtn" style="cursor:default">凭第一感觉</span>' +
+    '</div>';
+
+  body.querySelectorAll('.opt').forEach(btn => {
+    btn.addEventListener('click', () => choose(Number(btn.dataset.i), btn));
+  });
+  el('backBtn').addEventListener('click', back);
+  animate(body);
+}
+
+function choose(i, btn){
+  if (btn.parentElement.dataset.locked) return;
+  btn.parentElement.dataset.locked = '1';
+  state.answers[state.idx] = i;
+  btn.classList.add('chosen');
+  setTimeout(() => {
+    if (state.idx < QUESTIONS.length - 1){ state.idx++; renderQuestion(); }
+    else { renderResult(); }
+  }, 320);
+}
+function back(){ if (state.idx === 0) return; state.idx--; renderQuestion(); }
+
+/* ===== 结果 ===== */
+function renderResult(){
+  const total = state.answers.reduce((s,a) => s + SCORES[a], 0);
+  const being = BEINGS.find(c => total >= c.min && total <= c.max) || BEINGS[BEINGS.length - 1];
+  document.documentElement.style.setProperty('--accent', being.accent);
+
+  let match = Math.round(100 - Math.abs(total - being.center) * 3);
+  match = Math.max(78, Math.min(99, match));
+
+  const dimsHTML = DIMS.map(d => {
+    const sum = d.qs.reduce((s,q) => s + SCORES[state.answers[q]], 0);
+    const pct = Math.round((sum - d.qs.length) / (d.qs.length * 3) * 100);
+    return '<div class="dim"><span class="nm">' + d.name + '</span>' +
+      '<span class="track"><i class="fill" data-w="' + pct + '"></i></span>' +
+      '<span class="pct">' + pct + '</span></div>';
+  }).join('');
+
+  const alts = BEINGS.filter(c => c.name !== being.name)
+    .sort((a,b) => Math.abs(total - a.center) - Math.abs(total - b.center))
+    .slice(0,2).map(c => c.name).join(' · ');
+
+  const body = el('resultBody');
+  body.innerHTML =
+    '<div class="result-city">' + being.name + '</div>' +
+    '<div class="en">' + being.en + '</div>' +
+    '<div class="match"><b>' + match + '%</b><span>投胎匹配度</span></div>' +
+    '<div class="dims">' + dimsHTML + '</div>' +
+    '<p class="essay">' + being.essay + '</p>' +
+    '<div class="tagpill">「 ' + being.tag + ' 」</div>' +
+    '<div class="alts">同类还有 <b>' + alts + '</b></div>' +
+    '<div class="scoreline"><span>投胎指数</span><b>' + total + ' / 40</b></div>';
+
+  show('result');
+  animate(body);
+  setTimeout(() => {
+    body.querySelectorAll('.fill').forEach(f => { f.style.width = f.dataset.w + '%'; });
+  }, 120);
+}
+
+el('startBtn').addEventListener('click', () => {
+  state.idx = 0; state.answers = []; renderQuestion(); show('quiz');
+});
+el('restartBtn').addEventListener('click', () => {
+  state.idx = 0; state.answers = []; renderQuestion(); show('quiz');
+});
+el('shareBtn').addEventListener('click', () => {
+  const tip = document.createElement('div');
+  tip.textContent = '长按页面截图，就能把这张卡片存下来';
+  tip.style.cssText = 'position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:rgba(59,52,43,.9);color:#fbf7ee;font-size:12px;letter-spacing:.1em;padding:11px 18px;border-radius:999px;z-index:99;transition:opacity .4s ease;';
+  document.body.appendChild(tip);
+  setTimeout(() => { tip.style.opacity = '0'; }, 1700);
+  setTimeout(() => { tip.remove(); }, 2200);
+});
+</script>
+</body>
+</html>
