@@ -149,32 +149,11 @@
 <body>
 <div class="app">
 
-  <!-- 口令 -->
-  <section id="view-gate" class="view active">
-    <div class="card">
-      <p class="kicker">Private Access · 专属入口</p>
-      <h1>先说一句：<br>这是你一个人的<em>投胎通道</em></h1>
-      <p class="sub">请输入下单后收到的口令<br>输一次就记住，做完可以反复回看</p>
-      <div class="codebox">
-        <label>口 令</label>
-        <input id="codeInput" class="codeinput" type="text" inputmode="text"
-               autocomplete="off" autocapitalize="characters" spellcheck="false"
-               maxlength="12" placeholder="输入口令">
-      </div>
-      <button class="btn" id="gateBtn">进 入 测 试</button>
-      <p class="err" id="gateErr"></p>
-      <div class="note">
-        <b>✦</b><span>口令只给买过的人，别转给朋友哈。填不对就直接私信我，看到就补。</span>
-      </div>
-    </div>
-    <p class="footer-mark">趣味测试 · 仅供玩乐 · 无科学依据</p>
-  </section>
-
   <!-- 封面 -->
-  <section id="view-intro" class="view">
+  <section id="view-intro" class="view active">
     <div class="card">
       <p class="kicker">Reborn Test · 投胎测试</p>
-      <h1>不想做人了，<br>下辈子想当<em>什么</em>？</h1>
+      <h1>不想做人了，<br>下辈子当<em>什么</em>？</h1>
       <p class="sub">15 道题 · 8 种投胎结果 · 约 3 分钟<br>不用努力，测一个你可以什么都不做的身份</p>
       <button class="btn" id="startBtn">开 始 投 胎</button>
       <div class="note">
@@ -217,17 +196,6 @@
 </div>
 
 <script>
-/* ===== 口令池 ===== */
-/* 第 1 个 TOUTAI26 是统一口令：所有买家共用，自动发货直接写这一条。
-   下面其余是一单一码的备用码，想手发也不冲突。换口令改这里即可。 */
-const CODES = [
-  'TOUTAI26',
-  'TT9F4Q','TT3R8X','TT5N6B','TT2W7H','TT8D3Z',
-  'TT6P9L','TT4Y5V','TT7C2N','TT1Q8R','TT5J3K','TT9S6T',
-  'TT2G7M','TT8B4F','TT6V9D','TT3X5P','TT7N1W','TT4H8L',
-  'TT9M2C','TT5K7Y','TT8R3Q','TT2F6B','TT6T4Z','TT3D9J'
-];
-
 /* ===== 15 道题 ===== */
 const QUESTIONS = [
   { q:'下辈子睁开眼的第一秒，你希望——', o:[
@@ -348,34 +316,13 @@ const BEINGS = [
 const state = { idx:0, answers:[] };
 const el = id => document.getElementById(id);
 const views = {
-  gate:el('view-gate'), intro:el('view-intro'),
+  intro:el('view-intro'),
   quiz:el('view-quiz'), result:el('view-result')
 };
 function show(name){
   Object.keys(views).forEach(k => views[k].classList.toggle('active', k === name));
   window.scrollTo({top:0,behavior:'instant'});
 }
-
-/* 口令 */
-const norm = s => (s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-function unlocked(){ try{ return localStorage.getItem('reborn_pass_v2') === '1'; }catch(e){ return false; } }
-function unlock(){ try{ localStorage.setItem('reborn_pass_v2','1'); }catch(e){} }
-
-if (unlocked()) show('intro');
-
-el('gateBtn').addEventListener('click', () => {
-  const v = norm(el('codeInput').value);
-  if (!v){ el('gateErr').textContent = '先填一下口令吧。'; return; }
-  if (CODES.indexOf(v) > -1){
-    el('gateErr').textContent = '';
-    unlock(); show('intro');
-  } else {
-    el('gateErr').textContent = '这串口令对不上。检查一下，或者直接私信我。';
-    const box = el('codeInput');
-    box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake');
-  }
-});
-el('codeInput').addEventListener('keydown', e => { if (e.key === 'Enter') el('gateBtn').click(); });
 
 /* 答题 */
 function renderQuestion(){
@@ -395,7 +342,7 @@ function renderQuestion(){
     b.addEventListener('click', () => choose(parseInt(b.dataset.i, 10)));
   });
   el('prevBtn').disabled = state.idx === 0;
-  el('nextBtn').style.visibility = (cur !== undefined) ? 'visible' : 'hidden';
+  el('nextBtn').style.visibility = 'hidden';
 }
 function choose(i){
   state.answers[state.idx] = i;
@@ -403,7 +350,7 @@ function choose(i){
   if (state.idx < QUESTIONS.length - 1){
     setTimeout(() => { state.idx++; renderQuestion(); }, 170);
   } else {
-    el('nextBtn').style.visibility = 'visible';
+    setTimeout(() => { renderResult(); }, 600);
   }
 }
 el('prevBtn').addEventListener('click', () => { if (state.idx > 0){ state.idx--; renderQuestion(); } });
